@@ -1,0 +1,72 @@
+import java.awt.*;
+import java.awt.event.*;
+
+public class CalculatorAWT extends Frame implements ActionListener {
+    TextField input1, input2, result;
+    Button add, sub, mul, div;
+
+    public CalculatorAWT() {
+        // Frame settings
+        setLayout(new FlowLayout());
+        setSize(300, 250);
+        setTitle("AWT Calculator");
+
+        // Text fields
+        input1 = new TextField(10);
+        input2 = new TextField(10);
+        result = new TextField(15);
+        result.setEditable(false);
+
+        add(new Label("First Number:"));
+        add(input1);
+        add(new Label("Second Number:"));
+        add(input2);
+
+        // Buttons
+        add = new Button("+");
+        sub = new Button("-");
+        mul = new Button("*");
+        div = new Button("/");
+
+        add(add); add(sub); add(mul); add(div);
+
+        add(new Label("Result:"));
+        add(result);
+
+        // Register buttons
+        add.addActionListener(this);
+        sub.addActionListener(this);
+        mul.addActionListener(this);
+        div.addActionListener(this);
+
+        setVisible(true);
+
+        // Window close event
+        addWindowListener(new WindowAdapter() {
+            public void windowClosing(WindowEvent we) {
+                dispose();
+            }
+        });
+    }
+
+    public void actionPerformed(ActionEvent e) {
+        try {
+            double num1 = Double.parseDouble(input1.getText());
+            double num2 = Double.parseDouble(input2.getText());
+            double res = 0;
+
+            if (e.getSource() == add) res = num1 + num2;
+            else if (e.getSource() == sub) res = num1 - num2;
+            else if (e.getSource() == mul) res = num1 * num2;
+            else if (e.getSource() == div) res = num1 / num2;
+
+            result.setText(String.valueOf(res));
+        } catch (Exception ex) {
+            result.setText("Error");
+        }
+    }
+
+    public static void main(String[] args) {
+        new CalculatorAWT();
+    }
+}
